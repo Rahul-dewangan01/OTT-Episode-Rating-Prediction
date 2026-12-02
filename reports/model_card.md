@@ -16,7 +16,7 @@
 |----------|-------|
 | **Task** | Regression — predict IMDb episode rating (1.0–10.0) |
 | **Target** | `episode_rating` (continuous) |
-| **Best model** | *Populated after pipeline run* |
+| **Best model** | **HistGradientBoostingRegressor** (`CV MAE = 0.6914`, `Test MAE = 0.6827`, `Test RMSE = 0.9638`, `Test R² = 0.1125`) |
 | **Candidate models** | Dummy (median baseline), Ridge, LinearRegression, RandomForest, HistGradientBoosting |
 | **Primary metric** | Mean Absolute Error (MAE) |
 | **Secondary metrics** | RMSE, R² |
@@ -34,7 +34,7 @@
 | **Task** | Multi-class classification — Low / Average / Highly Rated |
 | **Target** | `rating_category` (3 classes) |
 | **Class boundaries** | Low < 6.0 · Average 6.0–7.9 · Highly Rated ≥ 8.0 |
-| **Best model** | *Populated after pipeline run* |
+| **Best model** | **HistGradientBoostingClassifier** (`CV Macro-F1 = 0.4311`, `Test Accuracy = 0.5128`, `Test Macro-F1 = 0.4283`) |
 | **Candidate models** | Dummy, LogisticRegression, RandomForest, HistGradientBoosting |
 | **Class imbalance** | `class_weight='balanced'` |
 | **Primary metric** | Macro F1-score |
@@ -51,10 +51,11 @@
 | Property | Value |
 |----------|-------|
 | **Task** | Unsupervised clustering — episode profile discovery |
-| **Algorithm** | K-Means |
-| **K selection** | Elbow method + silhouette score |
+| **Algorithm** | K-Means (`k = 4`, `Silhouette = 0.1930`, `Inertia = 1,655,362.6` on `n = 525,985`) |
+| **Features** | `episode_runtime_minutes`, `episode_rating`, `log_vote_count`, `log_season_number`, `log_episode_number` (StandardScaled) |
+| **K selection** | Elbow method + silhouette score (`k = 2..10`) |
 | **Visualization** | PCA 2-component projection |
-| **Artifact** | `artifacts/models/clustering_kmeans.joblib` |
+| **Artifact** | `artifacts/models/clustering_kmeans.joblib` (`artifacts/metrics/clustering_metrics.json`) |
 
 ---
 

@@ -270,6 +270,19 @@ All train/test splits use **GroupShuffleSplit** with `groups=series_id` to ensur
 
 ---
 
+## 📈 Key Results & Conclusion
+
+- **Dataset:** `710,711` total episodes (`525,985` with non-missing runtime) across IMDb television series.
+- **Statistical Tests:** Weak global linear correlation (`Pearson r = -0.0078`, `Spearman ρ = 0.0171`), significant group differences across Short/Medium/Long (`ANOVA F = 142.30, p = 1.64e-62`), nonlinear curvature (`Quadratic AIC = 1,513,793` vs. `Linear AIC = 1,514,716`), and significant `runtime × genre` interactions (`R² = 0.039`, `p < 0.001`).
+- **Best Supervised Models (`HistGradientBoosting`):**
+  - **Regression:** `Test MAE = 0.6827`, `Test RMSE = 0.9638`, `Test R² = 0.1125`
+  - **Classification:** `Test Accuracy = 0.5128`, `Test Macro-F1 = 0.4283`
+- **Optimal Duration by Genre:** Scripted genres (`Drama`, `Action`, `Comedy`, `Crime`) peak around `~60–61 min`, `Documentary` at `~46.6 min`, `Reality-TV` at `~30.6 min`, and `Animation` at `~23.6 min`.
+- **Clustering (`K-Means, k = 4`):** `Silhouette = 0.1930`, separating standard early-season (`44.2%`), high-episode-count lower-rated (`14.9%`), popular high-vote hits (`24.2%`), and long-form late-season episodes (`16.7%`).
+- **Conclusion:** Episode runtime has a modest, nonlinear, genre-dependent association with IMDb ratings, secondary to `series_start_year`, `genre_primary`, and `vote_count`. See [reports/findings.md](reports/findings.md) for full tables.
+
+---
+
 ## 📜 License
 
 Data: IMDb Non-Commercial License — https://developer.imdb.com/non-commercial-datasets/  
