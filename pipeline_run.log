@@ -1,0 +1,31 @@
+2026-10-28 20:06:32,015 | __main__ | INFO | OTT Episode Rating — Full Pipeline
+2026-10-28 20:06:32,015 | __main__ | INFO | Project root: E:\COLLEGE STUFFS\Subjects\3rd Year\sem 5\ML\project\ott-episode-rating
+2026-10-28 20:06:32,016 | __main__ | INFO | Skipping download (--skip-download).
+2026-10-28 20:06:32,016 | __main__ | INFO | Skipping build (--skip-build). Loading processed parquet.
+2026-10-28 20:06:34,539 | __main__ | INFO | Dataset shape: (710711, 17)
+2026-10-28 20:06:34,539 | __main__ | INFO | ============================================================
+2026-10-28 20:06:34,539 | __main__ | INFO | STEP: Validate dataset
+2026-10-28 20:06:34,539 | __main__ | INFO | ============================================================
+2026-10-28 20:06:34,693 | __main__ | INFO | STEP DONE: Validate dataset (0.1s)
+2026-10-28 20:06:34,693 | __main__ | INFO | ============================================================
+2026-10-28 20:06:34,693 | __main__ | INFO | STEP: Exploratory Data Analysis
+2026-10-28 20:06:34,693 | __main__ | INFO | ============================================================
+2026-10-28 20:06:41,177 | __main__ | INFO | STEP DONE: Exploratory Data Analysis (6.5s)
+2026-10-28 20:06:41,178 | __main__ | INFO | ============================================================
+2026-10-28 20:06:41,178 | __main__ | INFO | STEP: Statistical Analysis
+2026-10-28 20:06:41,178 | __main__ | INFO | ============================================================
+2026-10-28 20:06:54,236 | __main__ | INFO | STEP DONE: Statistical Analysis (13.1s)
+2026-10-28 20:06:54,236 | __main__ | INFO | ============================================================
+2026-10-28 20:06:54,237 | __main__ | INFO | STEP: Regression Models
+2026-10-28 20:06:54,237 | __main__ | INFO | ============================================================
+2026-10-28 20:24:58,666 | __main__ | INFO | Best regression model: HistGradientBoosting
+2026-10-28 20:24:58,666 | __main__ | INFO | STEP DONE: Regression Models (1084.4s)
+2026-10-28 20:24:58,666 | __main__ | INFO | ============================================================
+2026-10-28 20:24:58,666 | __main__ | INFO | STEP: Classification Models
+2026-10-28 20:24:58,666 | __main__ | INFO | ============================================================
+2026-10-28 20:27:55,215 | __main__ | INFO | Best classification model: HistGradientBoosting
+2026-10-28 20:27:55,215 | __main__ | INFO | STEP DONE: Classification Models (176.5s)
+2026-10-28 20:27:55,215 | __main__ | INFO | ============================================================
+2026-10-28 20:27:55,215 | __main__ | INFO | STEP: Clustering
+2026-10-28 20:27:55,215 | __main__ | INFO | ============================================================
+2026-10-28 20:27:56,155 | __main__ | ERROR | STEP FAILED: Clustering (0.9s) — Number of labels is 1. Valid values are 2 to n_samples - 1 (inclusive)

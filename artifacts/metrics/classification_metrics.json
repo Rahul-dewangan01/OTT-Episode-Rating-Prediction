@@ -1,0 +1,43 @@
+{
+  "best_model": "HistGradientBoosting",
+  "models": {
+    "Dummy": {
+      "cv_f1_macro_mean": 0.25889091692730115,
+      "cv_f1_macro_std": 0.0010844759203281703,
+      "test_accuracy": 0.6427194913181707,
+      "test_macro_f1": 0.26083556148405757,
+      "test_weighted_f1": 0.5029322981841687,
+      "test_balanced_accuracy": 0.3333333333333333,
+      "classification_report": "              precision    recall  f1-score   support\n\n     Average       0.64      1.00      0.78     65702\nHighly Rated       0.00      0.00      0.00     29233\n         Low       0.00      0.00      0.00      7290\n\n    accuracy                           0.64    102225\n   macro avg       0.21      0.33      0.26    102225\nweighted avg       0.41      0.64      0.50    102225\n"
+    },
+    "LogisticRegression": {
+      "cv_f1_macro_mean": 0.34755658710693554,
+      "cv_f1_macro_std": 0.005615857292406925,
+      "test_accuracy": 0.36934213744191735,
+      "test_macro_f1": 0.34942293608119374,
+      "test_weighted_f1": 0.4005154352216886,
+      "test_balanced_accuracy": 0.49628368026601194,
+      "classification_report": "              precision    recall  f1-score   support\n\n     Average       0.73      0.30      0.42     65702\nHighly Rated       0.36      0.43      0.39     29233\n         Low       0.14      0.76      0.23      7290\n\n    accuracy                           0.37    102225\n   macro avg       0.41      0.50      0.35    102225\nweighted avg       0.58      0.37      0.40    102225\n"
+    },
+    "RandomForest": {
+      "cv_f1_macro_mean": 0.39317513947989957,
+      "cv_f1_macro_std": 0.009511206679239968,
+      "test_accuracy": 0.43393494741990707,
+      "test_macro_f1": 0.39813311174184657,
+      "test_weighted_f1": 0.4647900850533998,
+      "test_balanced_accuracy": 0.5186211750670994,
+      "classification_report": "              precision    recall  f1-score   support\n\n     Average       0.75      0.38      0.50     65702\nHighly Rated       0.38      0.50      0.43     29233\n         Low       0.16      0.68      0.26      7290\n\n    accuracy                           0.43    102225\n   macro avg       0.43      0.52      0.40    102225\nweighted avg       0.60      0.43      0.46    102225\n"
+    },
+    "HistGradientBoosting": {
+      "cv_f1_macro_mean": 0.4311409879174185,
+      "cv_f1_macro_std": 0.011126662210936175,
+      "test_accuracy": 0.5127512839325018,
+      "test_macro_f1": 0.42831598979705704,
+      "test_weighted_f1": 0.5393379816082434,
+      "test_balanced_accuracy": 0.47270114503074123,
+      "classification_report": "              precision    recall  f1-score   support\n\n     Average       0.73      0.52      0.61     65702\nHighly Rated       0.41      0.52      0.46     29233\n         Low       0.15      0.37      0.21      7290\n\n    accuracy                           0.51    102225\n   macro avg       0.43      0.47      0.43    102225\nweighted avg       0.60      0.51      0.54    102225\n"
+    }
+  },
+  "train_size": 423760,
+  "test_size": 102225
+}

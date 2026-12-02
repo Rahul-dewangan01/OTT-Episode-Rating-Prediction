@@ -1,0 +1,79 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         episode_rating   R-squared:                       0.039
+Model:                            OLS   Adj. R-squared:                  0.039
+Method:                 Least Squares   F-statistic:                     307.8
+Date:                Wed, 28 Oct 2026   Prob (F-statistic):               0.00
+Time:                        20:06:54   Log-Likelihood:            -7.4654e+05
+No. Observations:              525803   AIC:                         1.493e+06
+Df Residuals:                  525749   BIC:                         1.494e+06
+Df Model:                          53                                         
+Covariance Type:                  HC3                                         
+===========================================================================================================================
+                                                              coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------------------
+Intercept                                                  -2.5606      0.159    -16.110      0.000      -2.872      -2.249
+C(genre_primary)[T.Adult]                                   0.2297      0.154      1.495      0.135      -0.071       0.531
+C(genre_primary)[T.Adventure]                              -0.3680      0.012    -31.754      0.000      -0.391      -0.345
+C(genre_primary)[T.Animation]                              -0.2715      0.015    -17.788      0.000      -0.301      -0.242
+C(genre_primary)[T.Biography]                              -0.4440      0.031    -14.331      0.000      -0.505      -0.383
+C(genre_primary)[T.Comedy]                                  0.0129      0.010      1.273      0.203      -0.007       0.033
+C(genre_primary)[T.Crime]                                   0.0425      0.013      3.244      0.001       0.017       0.068
+C(genre_primary)[T.Documentary]                            -0.3179      0.020    -16.214      0.000      -0.356      -0.280
+C(genre_primary)[T.Drama]                                   0.1140      0.015      7.845      0.000       0.086       0.143
+C(genre_primary)[T.Family]                                 -0.2697      0.043     -6.208      0.000      -0.355      -0.185
+C(genre_primary)[T.Fantasy]                                 0.1443      0.098      1.471      0.141      -0.048       0.337
+C(genre_primary)[T.Game-Show]                              -0.2171      0.033     -6.525      0.000      -0.282      -0.152
+C(genre_primary)[T.History]                                 0.3052      0.171      1.781      0.075      -0.031       0.641
+C(genre_primary)[T.Horror]                                 -0.5288      0.057     -9.350      0.000      -0.640      -0.418
+C(genre_primary)[T.Music]                                  -0.5419      0.086     -6.267      0.000      -0.711      -0.372
+C(genre_primary)[T.Mystery]                                -0.5273      0.086     -6.104      0.000      -0.697      -0.358
+C(genre_primary)[T.News]                                   -0.9925      0.117     -8.467      0.000      -1.222      -0.763
+C(genre_primary)[T.Reality-TV]                             -0.4861      0.028    -17.639      0.000      -0.540      -0.432
+C(genre_primary)[T.Romance]                                 0.3900      0.142      2.744      0.006       0.111       0.669
+C(genre_primary)[T.Sci-Fi]                                 -0.8250      0.121     -6.823      0.000      -1.062      -0.588
+C(genre_primary)[T.Sport]                                  -0.7530      0.107     -7.016      0.000      -0.963      -0.543
+C(genre_primary)[T.Talk-Show]                              -0.3199      0.090     -3.545      0.000      -0.497      -0.143
+C(genre_primary)[T.Thriller]                               -0.3381      0.085     -3.975      0.000      -0.505      -0.171
+C(genre_primary)[T.Unknown]                                -0.3852      0.084     -4.611      0.000      -0.549      -0.221
+C(genre_primary)[T.Western]                                 0.3366      0.020     16.576      0.000       0.297       0.376
+episode_runtime_minutes                                     0.0048      0.000     15.681      0.000       0.004       0.005
+episode_runtime_minutes:C(genre_primary)[T.Adult]          -0.0098      0.003     -3.028      0.002      -0.016      -0.003
+episode_runtime_minutes:C(genre_primary)[T.Adventure]       0.0086      0.000     31.159      0.000       0.008       0.009
+episode_runtime_minutes:C(genre_primary)[T.Animation]       0.0140      0.001     26.633      0.000       0.013       0.015
+episode_runtime_minutes:C(genre_primary)[T.Biography]       0.0075      0.001     13.753      0.000       0.006       0.009
+episode_runtime_minutes:C(genre_primary)[T.Comedy]         -0.0032      0.000    -11.924      0.000      -0.004      -0.003
+episode_runtime_minutes:C(genre_primary)[T.Crime]          -0.0015      0.000     -5.633      0.000      -0.002      -0.001
+episode_runtime_minutes:C(genre_primary)[T.Documentary]     0.0042      0.000     10.076      0.000       0.003       0.005
+episode_runtime_minutes:C(genre_primary)[T.Drama]        4.052e-05      0.000      0.132      0.895      -0.001       0.001
+episode_runtime_minutes:C(genre_primary)[T.Family]      -7.637e-05      0.001     -0.080      0.937      -0.002       0.002
+episode_runtime_minutes:C(genre_primary)[T.Fantasy]         0.0042      0.002      1.824      0.068      -0.000       0.009
+episode_runtime_minutes:C(genre_primary)[T.Game-Show]      -0.0024      0.001     -3.786      0.000      -0.004      -0.001
+episode_runtime_minutes:C(genre_primary)[T.History]        -0.0042      0.004     -1.103      0.270      -0.012       0.003
+episode_runtime_minutes:C(genre_primary)[T.Horror]         -0.0012      0.001     -0.830      0.407      -0.004       0.002
+episode_runtime_minutes:C(genre_primary)[T.Music]           0.0083      0.001     10.409      0.000       0.007       0.010
+episode_runtime_minutes:C(genre_primary)[T.Mystery]         0.0050      0.002      2.527      0.012       0.001       0.009
+episode_runtime_minutes:C(genre_primary)[T.News]           -0.0215      0.003     -6.592      0.000      -0.028      -0.015
+episode_runtime_minutes:C(genre_primary)[T.Reality-TV]      0.0014      0.001      2.148      0.032       0.000       0.003
+episode_runtime_minutes:C(genre_primary)[T.Romance]         0.0016      0.004      0.413      0.679      -0.006       0.009
+episode_runtime_minutes:C(genre_primary)[T.Sci-Fi]          0.0116      0.003      4.343      0.000       0.006       0.017
+episode_runtime_minutes:C(genre_primary)[T.Sport]           0.0028      0.001      3.445      0.001       0.001       0.004
+episode_runtime_minutes:C(genre_primary)[T.Talk-Show]      -0.0115      0.002     -4.940      0.000      -0.016      -0.007
+episode_runtime_minutes:C(genre_primary)[T.Thriller]       -0.0005      0.002     -0.293      0.770      -0.004       0.003
+episode_runtime_minutes:C(genre_primary)[T.Unknown]         0.0045      0.001      3.422      0.001       0.002       0.007
+episode_runtime_minutes:C(genre_primary)[T.Western]         0.0013      0.000      2.914      0.004       0.000       0.002
+runtime2                                                -4.706e-05   1.99e-06    -23.703      0.000    -5.1e-05   -4.32e-05
+season_number                                              -0.0011      0.000     -5.716      0.000      -0.002      -0.001
+episode_number                                          -5.171e-05   5.71e-06     -9.053      0.000   -6.29e-05   -4.05e-05
+series_start_year                                           0.0050   7.91e-05     62.837      0.000       0.005       0.005
+==============================================================================
+Omnibus:                   135924.598   Durbin-Watson:                   1.115
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):           548874.991
+Skew:                          -1.235   Prob(JB):                         0.00
+Kurtosis:                       7.353   Cond. No.                     4.47e+05
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 4.47e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.
