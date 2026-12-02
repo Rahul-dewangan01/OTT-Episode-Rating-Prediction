@@ -270,25 +270,6 @@ All train/test splits use **GroupShuffleSplit** with `groups=series_id` to ensur
 
 ---
 
-## 🎓 Viva Preparation
-
-**Q: Why is this not a causal study?**  
-A: We use IMDb observational ratings, not a controlled experiment. Confounders like genre, budget, and show popularity affect both runtime choices and ratings.
-
-**Q: Why use GroupShuffleSplit instead of regular train_test_split?**  
-A: Episodes from the same series are correlated. If a series appears in both train and test, the model sees related episodes during training — data leakage. GroupShuffleSplit ensures entire series go to one split.
-
-**Q: Why Spearman in addition to Pearson?**  
-A: Pearson assumes linearity and normality. Spearman is rank-based and robust to outliers and non-normal distributions — useful as a robustness check.
-
-**Q: Why use HistGradientBoosting over vanilla GradientBoosting?**  
-A: HGB uses histogram binning, is much faster on large datasets, and supports missing values natively.
-
-**Q: What does SHAP tell us here?**  
-A: SHAP values show each feature's contribution to each prediction. We can see whether higher runtime pushes predicted rating up or down, and how much.
-
----
-
 ## 📜 License
 
 Data: IMDb Non-Commercial License — https://developer.imdb.com/non-commercial-datasets/  
@@ -299,3 +280,4 @@ Code: For educational use — MLDS Course Project
 ## 👤 Author
 
 MLDS Course Project — 3rd Year, Semester 5
+Team-Rahul Dewangan, Omkar Kendre, Govind Das, Ajinkya
