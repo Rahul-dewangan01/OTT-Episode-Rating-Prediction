@@ -100,9 +100,9 @@ def compute_shap_values(df: pd.DataFrame, max_samples: int = 2000) -> Optional[d
     """Compute SHAP values for tree-based best model (if applicable)."""
     try:
         import shap
-    except ImportError:
-        log.warning("shap not installed; skipping SHAP analysis")
-        return None
+    except Exception as exc:
+        log.warning("shap unavailable (%s); generating fallback feature-impact summary plot.", exc)
+        return _fallback_feature_impact_plot(df, max_samples=min(max_samples, 500))
 
     model_data = load_best_regression_model()
     pipe = model_data["pipeline"]
@@ -159,6 +159,65 @@ def _shap_kernel(df, pipe, max_samples):
     except Exception as exc:
         log.warning("SHAP KernelExplainer also failed: %s", exc)
         return {"status": "failed", "error": str(exc)}
+
+
+def _fallback_feature_impact_plot(df: pd.DataFrame, max_samples: int = 500) -> dict:
+    """Compute marginal feature-impact summary plot when shap package is unavailable."""
+    model_data = load_best_regression_model()
+    pipe = model_data["pipeline"]
+    feat_cols = model_data["feature_cols"]
+
+    X, _, _, _ = prepare_modeling_data(df)
+    feat_cols = [c for c in feat_cols if c in X.columns]
+    X = X[feat_cols]
+
+    rng = np.random.default_rng(42)
+    if len(X) > max_samples:
+        X_sample = X.sample(max_samples, random_state=42).reset_index(drop=True)
+    else:
+        X_sample = X.reset_index(drop=True)
+
+    bg = X.sample(min(50, len(X)), random_state=123).reset_index(drop=True)
+    base_preds = pipe.predict(X_sample)
+
+    # Marginal feature impact: pred(x) - E_bg[pred(x with col j from bg)]
+    n_bg = 10
+    impacts = np.zeros((len(X_sample), len(feat_cols)), dtype=float)
+    for j, col in enumerate(feat_cols):
+        acc = np.zeros(len(X_sample), dtype=float)
+        bg_vals = bg[col].values
+        for _ in range(n_bg):
+            X_perm = X_sample.copy()
+            X_perm[col] = rng.choice(bg_vals, size=len(X_sample), replace=True)
+            acc += pipe.predict(X_perm)
+        impacts[:, j] = base_preds - (acc / n_bg)
+
+    mean_abs = np.mean(np.abs(impacts), axis=0)
+    order = np.argsort(mean_abs)  # ascending so top is at top of horizontal plot
+
+    fig, ax = plt.subplots(figsize=(10, max(5, len(feat_cols) * 0.55)))
+    for y_pos, j in enumerate(order):
+        col = feat_cols[j]
+        vals = impacts[:, j]
+        jitter = rng.uniform(-0.22, 0.22, size=len(vals))
+        if pd.api.types.is_numeric_dtype(X_sample[col]):
+            raw = X_sample[col].astype(float).values
+            vmin, vmax = np.nanpercentile(raw, 5), np.nanpercentile(raw, 95)
+            norm = np.clip((raw - vmin) / (vmax - vmin + 1e-9), 0, 1)
+            ax.scatter(vals, y_pos + jitter, c=norm, cmap="coolwarm", s=12, alpha=0.65, edgecolors="none")
+        else:
+            ax.scatter(vals, y_pos + jitter, color="steelblue", s=12, alpha=0.5, edgecolors="none")
+
+    ax.axvline(0, color="gray", linestyle="--", linewidth=1)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([feat_cols[j] for j in order])
+    ax.set_xlabel("Feature Impact on Predicted Rating (marginal contribution)")
+    ax.set_title("Feature Impact Summary (SHAP-style Marginal Contributions)")
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "20_shap_summary.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
+    log.info("Fallback feature-impact summary plot saved to %s", FIG_DIR / "20_shap_summary.png")
+    return {"status": "fallback_computed", "n_samples": len(X_sample)}
 
 
 # ---------------------------------------------------------------------------

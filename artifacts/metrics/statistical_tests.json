@@ -1,0 +1,51 @@
+{
+  "correlations": {
+    "n": 525985,
+    "pearson_r": -0.00782311982046826,
+    "pearson_p": 1.3968281408484256e-08,
+    "spearman_r": 0.017126951594039888,
+    "spearman_p": 1.9810666648517448e-35
+  },
+  "group_comparison": {
+    "anova_f": 142.30249050411385,
+    "anova_p": 1.6425842985425027e-62,
+    "kruskal_h": 196.0377243473884,
+    "kruskal_p": 2.697422871214362e-43
+  },
+  "polynomial_regression": {
+    "linear_r2": 6.120120372543614e-05,
+    "linear_aic": 1514715.8615383029,
+    "quadratic_r2": 0.001817110510969444,
+    "quadratic_aic": 1513793.4111405795
+  },
+  "genre_interaction": {
+    "r2": 0.039,
+    "f_pvalue": 0.0,
+    "interaction_pvalues": {
+      "Adult": 0.002,
+      "Adventure": 0.0,
+      "Animation": 0.0,
+      "Biography": 0.0,
+      "Comedy": 0.0,
+      "Crime": 0.0,
+      "Documentary": 0.0,
+      "Drama": 0.895,
+      "Family": 0.937,
+      "Fantasy": 0.068,
+      "Game-Show": 0.0,
+      "History": 0.27,
+      "Horror": 0.407,
+      "Music": 0.0,
+      "Mystery": 0.012,
+      "News": 0.0,
+      "Reality-TV": 0.032,
+      "Romance": 0.679,
+      "Sci-Fi": 0.0,
+      "Sport": 0.001,
+      "Talk-Show": 0.0,
+      "Thriller": 0.77,
+      "Unknown": 0.001,
+      "Western": 0.004
+    }
+  }
+}

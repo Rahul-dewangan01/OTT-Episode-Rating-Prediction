@@ -63,10 +63,17 @@ def prepare_cluster_data(df: pd.DataFrame) -> pd.DataFrame:
     avail = [c for c in CLUSTER_FEATURES if c in df.columns]
     sub = df[avail].copy()
     sub = sub.dropna(subset=["episode_runtime_minutes", "episode_rating"])
-    # Log-transform vote count to reduce right-skew
+    # Log-transform right-skewed count/position features to prevent extreme outliers
+    # (e.g. year-based season numbers or daily soap episode numbers) from collapsing clusters
     if "vote_count" in sub.columns:
-        sub["log_vote_count"] = np.log1p(sub["vote_count"])
+        sub["log_vote_count"] = np.log1p(sub["vote_count"].clip(lower=0))
         sub = sub.drop(columns=["vote_count"])
+    if "season_number" in sub.columns:
+        sub["log_season_number"] = np.log1p(sub["season_number"].clip(lower=0))
+        sub = sub.drop(columns=["season_number"])
+    if "episode_number" in sub.columns:
+        sub["log_episode_number"] = np.log1p(sub["episode_number"].clip(lower=0))
+        sub = sub.drop(columns=["episode_number"])
     return sub
 
 
@@ -138,10 +145,7 @@ def run_clustering(
         labels = km.fit_predict(X)
         inertias.append(float(km.inertia_))
         if ki > 1:
-            sample_size = min(5000, len(X))
-            sil = silhouette_score(
-                X, labels, sample_size=sample_size, random_state=seed
-            )
+            sil = _safe_silhouette(X, labels, seed)
             silhouettes.append((ki, float(sil)))
 
     _plot_elbow(k_vals, inertias)
@@ -153,9 +157,7 @@ def run_clustering(
     log.info("Fitting K-Means with k=%d ...", k)
     final_km = KMeans(n_clusters=k, random_state=seed, n_init=10)
     labels = final_km.fit_predict(X)
-    sil_final = silhouette_score(
-        X, labels, sample_size=min(5000, len(X)), random_state=seed
-    )
+    sil_final = _safe_silhouette(X, labels, seed)
 
     sub = sub.copy()
     sub["cluster"] = labels
@@ -219,6 +221,20 @@ def run_clustering(
 # ---------------------------------------------------------------------------
 # Private plotting helpers
 # ---------------------------------------------------------------------------
+
+def _safe_silhouette(X: np.ndarray, labels: np.ndarray, seed: int) -> float:
+    """Compute silhouette score on a sample, falling back safely if a sample has <2 labels."""
+    if len(np.unique(labels)) < 2:
+        return 0.0
+    sample_size = min(5000, len(X))
+    try:
+        return float(silhouette_score(X, labels, sample_size=sample_size, random_state=seed))
+    except ValueError:
+        try:
+            return float(silhouette_score(X, labels, sample_size=min(20000, len(X)), random_state=seed))
+        except ValueError:
+            return 0.0
+
 
 def _plot_elbow(k_vals: list[int], inertias: list[float]) -> None:
     """Save the K-Means elbow curve to *figures/15_kmeans_elbow.png*."""

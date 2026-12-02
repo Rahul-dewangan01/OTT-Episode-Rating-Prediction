@@ -1,7 +1,7 @@
 {
   "k": 4,
-  "silhouette_score": 0.1778581989135857,
-  "inertia": 929.9579018323097,
+  "silhouette_score": 0.19301781076568028,
+  "inertia": 1655362.60682359,
   "elbow_data": {
     "k": [
       2,
@@ -15,91 +15,91 @@
       10
     ],
     "inertia": [
-      1247.7946986818945,
-      1072.3121491331824,
-      929.9579018323097,
-      816.6823555120754,
-      739.4017324729916,
-      690.8796389696644,
-      643.8566824940815,
-      609.7321660290942,
-      569.1982648498386
+      2195979.8722914862,
+      1864434.5648276347,
+      1655362.6068235894,
+      1490795.2622548486,
+      1349219.1215790673,
+      1263509.8731811268,
+      1201793.553203412,
+      1148157.226764013,
+      1099581.4156459514
     ]
   },
   "silhouette_data": [
     [
       2,
-      0.17278228613335542
+      0.23890535904597046
     ],
     [
       3,
-      0.1777069791109864
+      0.19372815003061533
     ],
     [
       4,
-      0.1778581989135857
+      0.19301781076568028
     ],
     [
       5,
-      0.19671114621358693
+      0.20093769683868978
     ],
     [
       6,
-      0.201966180932959
+      0.1909524770830718
     ],
     [
       7,
-      0.1954467785980052
+      0.18248655564986116
     ],
     [
       8,
-      0.19510627555623083
+      0.1698403422956634
     ],
     [
       9,
-      0.20623903647790845
+      0.16482364953375808
     ],
     [
       10,
-      0.21801373390071324
+      0.16195348914683333
     ]
   ],
   "cluster_profiles": [
     {
       "cluster": 0,
-      "n": 113,
-      "mean_episode_runtime_minutes": 55.37929330669637,
-      "mean_episode_rating": 7.040541562724703,
-      "mean_season_number": 3.5929203539823007,
-      "mean_episode_number": 9.29203539823009,
-      "mean_log_vote_count": 7.918547464845444
+      "n": 232625,
+      "mean_episode_runtime_minutes": 34.77323159591617,
+      "mean_episode_rating": 7.7280459967759265,
+      "mean_log_vote_count": 3.500026958269602,
+      "mean_log_season_number": 0.9589292446867478,
+      "mean_log_episode_number": 1.910166475437446
     },
     {
       "cluster": 1,
-      "n": 78,
-      "mean_episode_runtime_minutes": 47.041028722469385,
-      "mean_episode_rating": 8.052688098402463,
-      "mean_season_number": 1.8333333333333333,
-      "mean_episode_number": 14.679487179487179,
-      "mean_log_vote_count": 7.930673734905481
+      "n": 78152,
+      "mean_episode_runtime_minutes": 30.98025642338008,
+      "mean_episode_rating": 6.043113420002046,
+      "mean_log_vote_count": 3.3788248581630813,
+      "mean_log_season_number": 1.2163952064268206,
+      "mean_log_episode_number": 3.254366994505321
     },
     {
       "cluster": 2,
-      "n": 39,
-      "mean_episode_runtime_minutes": 44.96176136862705,
-      "mean_episode_rating": 7.105363573810818,
-      "mean_season_number": 2.58974358974359,
-      "mean_episode_number": 11.0,
-      "mean_log_vote_count": 5.566169095416672
+      "n": 127261,
+      "mean_episode_runtime_minutes": 38.27667549367049,
+      "mean_episode_rating": 7.783346036884827,
+      "mean_log_vote_count": 6.372016144272865,
+      "mean_log_season_number": 1.2393199568241613,
+      "mean_log_episode_number": 2.083313645800081
     },
     {
       "cluster": 3,
-      "n": 70,
-      "mean_episode_runtime_minutes": 68.3008904692298,
-      "mean_episode_rating": 6.673813067847063,
-      "mean_season_number": 1.7,
-      "mean_episode_number": 6.3,
-      "mean_log_vote_count": 7.681558279724249
+      "n": 87947,
+      "mean_episode_runtime_minutes": 56.616894265864666,
+      "mean_episode_rating": 7.331505338442471,
+      "mean_log_vote_count": 3.5811432016068823,
+      "mean_log_season_number": 2.459414316224986,
+      "mean_log_episode_number": 2.359501797453436
     }
   ]
 }

@@ -1,0 +1,402 @@
+{
+  "Comedy": {
+    "status": "ok",
+    "n": 136762,
+    "rt_observed_range": [
+      16.0,
+      62.0
+    ],
+    "optimal_runtime": 60.61306532663317,
+    "max_predicted_rating": 7.667809235986668,
+    "tolerance_range": [
+      19.698492462311556,
+      62.0
+    ],
+    "curve_range": 0.23096618429934246,
+    "observed_mean_rating": 7.388504847837849
+  },
+  "Action": {
+    "status": "ok",
+    "n": 101000,
+    "rt_observed_range": [
+      11.0,
+      83.0
+    ],
+    "optimal_runtime": 60.5678391959799,
+    "max_predicted_rating": 7.8327534564681445,
+    "tolerance_range": [
+      11.72361809045226,
+      83.0
+    ],
+    "curve_range": 0.27247203479935145,
+    "observed_mean_rating": 7.488784158415841
+  },
+  "Crime": {
+    "status": "ok",
+    "n": 59478,
+    "rt_observed_range": [
+      25.0,
+      90.0
+    ],
+    "optimal_runtime": 60.60301507537689,
+    "max_predicted_rating": 7.704825458719937,
+    "tolerance_range": [
+      25.0,
+      84.44723618090453
+    ],
+    "curve_range": 0.5986653226486416,
+    "observed_mean_rating": 7.459050405191836
+  },
+  "Drama": {
+    "status": "ok",
+    "n": 57575,
+    "rt_observed_range": [
+      22.0,
+      88.0
+    ],
+    "optimal_runtime": 60.80402010050251,
+    "max_predicted_rating": 7.7493933481518145,
+    "tolerance_range": [
+      22.66331658291457,
+      84.35175879396985
+    ],
+    "curve_range": 1.0730459186135963,
+    "observed_mean_rating": 7.615265306122449
+  },
+  "Adventure": {
+    "status": "ok",
+    "n": 43593,
+    "rt_observed_range": [
+      7.0,
+      63.0
+    ],
+    "optimal_runtime": 60.74874371859296,
+    "max_predicted_rating": 7.647814332110115,
+    "tolerance_range": [
+      19.663316582914575,
+      63.0
+    ],
+    "curve_range": 0.34060775243197927,
+    "observed_mean_rating": 7.35475420365655
+  },
+  "Animation": {
+    "status": "ok",
+    "n": 32618,
+    "rt_observed_range": [
+      3.0,
+      30.0
+    ],
+    "optimal_runtime": 23.623115577889447,
+    "max_predicted_rating": 7.587991075490307,
+    "tolerance_range": [
+      10.597989949748744,
+      30.0
+    ],
+    "curve_range": 0.3138559045122271,
+    "observed_mean_rating": 7.508372677662639
+  },
+  "Documentary": {
+    "status": "ok",
+    "n": 29981,
+    "rt_observed_range": [
+      21.0,
+      66.0
+    ],
+    "optimal_runtime": 46.552763819095475,
+    "max_predicted_rating": 7.451939293579205,
+    "tolerance_range": [
+      22.582914572864322,
+      66.0
+    ],
+    "curve_range": 0.23845608582486122,
+    "observed_mean_rating": 7.398552416530469
+  },
+  "Reality-TV": {
+    "status": "ok",
+    "n": 20229,
+    "rt_observed_range": [
+      21.0,
+      69.0
+    ],
+    "optimal_runtime": 30.64824120603015,
+    "max_predicted_rating": 7.476683512749664,
+    "tolerance_range": [
+      21.0,
+      69.0
+    ],
+    "curve_range": 0.24867018894230597,
+    "observed_mean_rating": 7.124830688615355
+  },
+  "Game-Show": {
+    "status": "ok",
+    "n": 13801,
+    "rt_observed_range": [
+      29.0,
+      85.0
+    ],
+    "optimal_runtime": 60.517587939698494,
+    "max_predicted_rating": 7.597446821519151,
+    "tolerance_range": [
+      29.0,
+      84.43718592964825
+    ],
+    "curve_range": 0.25284634260278427,
+    "observed_mean_rating": 7.192674443880879
+  },
+  "Biography": {
+    "status": "ok",
+    "n": 8235,
+    "rt_observed_range": [
+      23.0,
+      95.29999999999927
+    ],
+    "optimal_runtime": 60.784924623115195,
+    "max_predicted_rating": 7.714992661820223,
+    "tolerance_range": [
+      23.0,
+      85.4904522613059
+    ],
+    "curve_range": 1.0204378586946268,
+    "observed_mean_rating": 7.480315725561628
+  },
+  "Western": {
+    "status": "flat_curve",
+    "n": 6055,
+    "rt_observed_range": [
+      25.0,
+      71.0
+    ],
+    "optimal_runtime": 51.582914572864325,
+    "max_predicted_rating": 7.786978326595527,
+    "tolerance_range": [
+      25.0,
+      71.0
+    ],
+    "curve_range": 0.18308998266534804,
+    "observed_mean_rating": 7.667663088356729
+  },
+  "Family": {
+    "status": "ok",
+    "n": 4668,
+    "rt_observed_range": [
+      20.0,
+      84.0
+    ],
+    "optimal_runtime": 42.51256281407035,
+    "max_predicted_rating": 7.421950676575028,
+    "tolerance_range": [
+      20.0,
+      80.46231155778895
+    ],
+    "curve_range": 0.35280421896823455,
+    "observed_mean_rating": 7.141559554413026
+  },
+  "Talk-Show": {
+    "status": "ok",
+    "n": 2637,
+    "rt_observed_range": [
+      6.0,
+      61.0
+    ],
+    "optimal_runtime": 34.743718592964825,
+    "max_predicted_rating": 7.439724643476224,
+    "tolerance_range": [
+      10.698492462311558,
+      61.0
+    ],
+    "curve_range": 0.28570369396736695,
+    "observed_mean_rating": 6.714486158513462
+  },
+  "Horror": {
+    "status": "ok",
+    "n": 1545,
+    "rt_observed_range": [
+      2.0,
+      63.799999999999955
+    ],
+    "optimal_runtime": 60.694472361809,
+    "max_predicted_rating": 7.6714109002744735,
+    "tolerance_range": [
+      23.738693467336667,
+      63.799999999999955
+    ],
+    "curve_range": 0.3880928493452167,
+    "observed_mean_rating": 6.943236245954692
+  },
+  "News": {
+    "status": "ok",
+    "n": 1034,
+    "rt_observed_range": [
+      2.0,
+      90.0
+    ],
+    "optimal_runtime": 30.743718592964825,
+    "max_predicted_rating": 7.465728868773656,
+    "tolerance_range": [
+      10.84422110552764,
+      82.48241206030151
+    ],
+    "curve_range": 0.4632566812627772,
+    "observed_mean_rating": 5.661702127659575
+  },
+  "Fantasy": {
+    "status": "ok",
+    "n": 1020,
+    "rt_observed_range": [
+      20.950000000000003,
+      63.049999999999955
+    ],
+    "optimal_runtime": 60.511306532663276,
+    "max_predicted_rating": 7.68448964673573,
+    "tolerance_range": [
+      22.64246231155779,
+      63.049999999999955
+    ],
+    "curve_range": 0.28136095845814424,
+    "observed_mean_rating": 7.860098039215686
+  },
+  "Thriller": {
+    "status": "ok",
+    "n": 886,
+    "rt_observed_range": [
+      19.0,
+      73.0
+    ],
+    "optimal_runtime": 60.517587939698494,
+    "max_predicted_rating": 7.5306190445889305,
+    "tolerance_range": [
+      23.613065326633166,
+      73.0
+    ],
+    "curve_range": 0.3636891832696021,
+    "observed_mean_rating": 7.208577878103838
+  },
+  "Mystery": {
+    "status": "ok",
+    "n": 872,
+    "rt_observed_range": [
+      20.0,
+      60.44999999999993
+    ],
+    "optimal_runtime": 59.63693467336677,
+    "max_predicted_rating": 7.439929125170277,
+    "tolerance_range": [
+      20.0,
+      60.44999999999993
+    ],
+    "curve_range": 0.29831294538382824,
+    "observed_mean_rating": 7.196788990825689
+  },
+  "Sport": {
+    "status": "ok",
+    "n": 770,
+    "rt_observed_range": [
+      40.45,
+      180.0
+    ],
+    "optimal_runtime": 175.7924623115578,
+    "max_predicted_rating": 7.513775049992972,
+    "tolerance_range": [
+      40.45,
+      180.0
+    ],
+    "curve_range": 0.40936484407455165,
+    "observed_mean_rating": 6.792207792207792
+  },
+  "Music": {
+    "status": "ok",
+    "n": 678,
+    "rt_observed_range": [
+      15.850000000000001,
+      180.0
+    ],
+    "optimal_runtime": 47.19522613065327,
+    "max_predicted_rating": 7.412362252298335,
+    "tolerance_range": [
+      21.624120603015076,
+      180.0
+    ],
+    "curve_range": 0.4801129747063273,
+    "observed_mean_rating": 7.368879056047199
+  },
+  "Unknown": {
+    "status": "ok",
+    "n": 558,
+    "rt_observed_range": [
+      12.0,
+      112.74999999999989
+    ],
+    "optimal_runtime": 60.60301507537683,
+    "max_predicted_rating": 7.592028731949689,
+    "tolerance_range": [
+      12.0,
+      84.39824120603006
+    ],
+    "curve_range": 0.9576096279427224,
+    "observed_mean_rating": 7.3277777777777775
+  },
+  "Romance": {
+    "status": "ok",
+    "n": 548,
+    "rt_observed_range": [
+      12.0,
+      89.0
+    ],
+    "optimal_runtime": 12.0,
+    "max_predicted_rating": 7.536006132117395,
+    "tolerance_range": [
+      12.0,
+      85.13065326633166
+    ],
+    "curve_range": 0.852747202372079,
+    "observed_mean_rating": 8.010036496350365
+  },
+  "Sci-Fi": {
+    "status": "ok",
+    "n": 496,
+    "rt_observed_range": [
+      5.0,
+      60.0
+    ],
+    "optimal_runtime": 57.51256281407035,
+    "max_predicted_rating": 7.547116914358693,
+    "tolerance_range": [
+      19.64824120603015,
+      60.0
+    ],
+    "curve_range": 0.32684557422017946,
+    "observed_mean_rating": 7.045564516129032
+  },
+  "History": {
+    "status": "ok",
+    "n": 487,
+    "rt_observed_range": [
+      20.900000000000002,
+      69.09999999999997
+    ],
+    "optimal_runtime": 60.622613065326604,
+    "max_predicted_rating": 7.5371487801314085,
+    "tolerance_range": [
+      23.564321608040203,
+      69.09999999999997
+    ],
+    "curve_range": 0.3550862303044182,
+    "observed_mean_rating": 7.675564681724846
+  },
+  "Adult": {
+    "status": "ok",
+    "n": 277,
+    "rt_observed_range": [
+      5.0,
+      89.19999999999999
+    ],
+    "optimal_runtime": 76.50653266331658,
+    "max_predicted_rating": 7.578197601607748,
+    "tolerance_range": [
+      10.500502512562814,
+      84.12261306532663
+    ],
+    "curve_range": 0.9451263933092466,
+    "observed_mean_rating": 7.373646209386282
+  }
+}

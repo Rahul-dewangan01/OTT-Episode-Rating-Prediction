@@ -269,7 +269,10 @@ elif page == "📊 Explore Data":
         show_figure("01_rating_distribution.png", "Distribution of IMDb episode ratings")
 
         st.subheader("Ratings by Duration Category")
-        show_figure("06_ratings_by_duration_category.png", "Rating distributions across Short / Medium / Long episodes")
+        show_figure("05_rating_by_duration_category.png", "Rating distributions across Short / Medium / Long episodes")
+
+        st.subheader("Ratings by Release Year")
+        show_figure("06_ratings_by_year.png", "Average episode ratings over release years")
 
         # Quick stats
         if "episode_rating" in df.columns:
@@ -286,7 +289,7 @@ elif page == "📊 Explore Data":
         show_figure("02_runtime_distribution.png", "Distribution of episode runtimes (minutes)")
 
         st.subheader("Runtime vs Rating")
-        show_figure("04_runtime_vs_rating_scatter.png", "Scatter plot of runtime vs rating with smoothed trend")
+        show_figure("03_runtime_vs_rating_scatter.png", "Scatter plot of runtime vs rating with smoothed trend")
 
         if "episode_runtime_minutes" in df.columns:
             st.markdown("**Runtime Statistics**")
@@ -299,10 +302,10 @@ elif page == "📊 Explore Data":
 
     with tab3:
         st.subheader("Genre Distribution")
-        show_figure("08_genre_sample_sizes.png", "Number of episodes per primary genre")
+        show_figure("10_genre_sample_sizes.png", "Number of episodes per primary genre")
 
         st.subheader("Runtime vs Rating by Genre")
-        show_figure("05_runtime_vs_rating_by_genre.png", "Runtime-rating relationship per genre")
+        show_figure("04_runtime_rating_by_genre.png", "Runtime-rating relationship per genre")
 
         if "genre_primary" in df.columns:
             st.subheader("Filter by Genre")
@@ -326,7 +329,9 @@ elif page == "📊 Explore Data":
         st.dataframe(df[display_cols].head(50), use_container_width=True)
 
         st.subheader("Missing Values")
-        show_figure("10_missing_values.png", "Missing value heatmap")
+        show_figure("07_missing_values.png", "Missing value heatmap")
+        st.subheader("Vote Count Distribution")
+        show_figure("08_vote_count_distribution.png", "Distribution of IMDb episode vote counts")
         missing = df.isnull().sum()
         missing = missing[missing > 0].sort_values(ascending=False)
         if missing.empty:
@@ -377,7 +382,7 @@ elif page == "🔬 Statistical Analysis":
         else:
             st.info("Statistical test results not yet computed. Run `python scripts/run_pipeline.py` to generate.")
 
-        show_figure("04_runtime_vs_rating_scatter.png", "Runtime vs Rating scatter with smoothed trend")
+        show_figure("03_runtime_vs_rating_scatter.png", "Runtime vs Rating scatter with smoothed trend")
         show_figure("09_correlation_heatmap.png", "Correlation heatmap of numeric features")
 
     with tab2:
@@ -404,7 +409,7 @@ elif page == "🔬 Statistical Analysis":
         else:
             st.info("Run the pipeline to see group comparison results.")
 
-        show_figure("06_ratings_by_duration_category.png", "Rating distributions by runtime category")
+        show_figure("05_rating_by_duration_category.png", "Rating distributions by runtime category")
 
     with tab3:
         st.subheader("Polynomial Regression — Linear vs Quadratic Fit")
@@ -429,6 +434,8 @@ elif page == "🔬 Statistical Analysis":
                     st.write(f"AIC: `{poly.get('quadratic_aic', 'N/A')}`")
         else:
             st.info("Run the pipeline to see polynomial regression results.")
+
+        show_figure("11_polynomial_regression.png", "Linear vs Quadratic polynomial regression fit")
 
     with tab4:
         st.subheader("Genre × Runtime Interaction Model")
@@ -475,8 +482,10 @@ elif page == "🤖 Model Performance":
         if not reg_metrics:
             st.info("No regression metrics found. Run the pipeline first.")
         else:
+            best_reg = reg_metrics.get("best_model")
+            models_dict = reg_metrics.get("models", reg_metrics)
             rows = []
-            for name, m in reg_metrics.items():
+            for name, m in models_dict.items():
                 if isinstance(m, dict):
                     rows.append({
                         "Model": name,
@@ -485,7 +494,7 @@ elif page == "🤖 Model Performance":
                         "Test MAE": round(m.get("test_mae", float("nan")), 4),
                         "Test RMSE": round(m.get("test_rmse", float("nan")), 4),
                         "Test R²": round(m.get("test_r2", float("nan")), 4),
-                        "Best": "✓" if m.get("is_best") else "",
+                        "Best": "✓" if (m.get("is_best") or name == best_reg) else "",
                     })
             if rows:
                 reg_df = pd.DataFrame(rows).sort_values("Test MAE")
@@ -506,16 +515,20 @@ elif page == "🤖 Model Performance":
         if not cls_metrics:
             st.info("No classification metrics found. Run the pipeline first.")
         else:
+            best_cls = cls_metrics.get("best_model")
+            models_dict = cls_metrics.get("models", cls_metrics)
             rows = []
-            for name, m in cls_metrics.items():
+            for name, m in models_dict.items():
                 if isinstance(m, dict):
+                    cv_mean = m.get("cv_f1_mean", m.get("cv_f1_macro_mean", float("nan")))
+                    cv_std = m.get("cv_f1_std", m.get("cv_f1_macro_std", float("nan")))
                     rows.append({
                         "Model": name,
-                        "CV Macro-F1 (mean)": round(m.get("cv_f1_mean", float("nan")), 4),
-                        "CV Macro-F1 (±std)": round(m.get("cv_f1_std", float("nan")), 4),
+                        "CV Macro-F1 (mean)": round(cv_mean, 4),
+                        "CV Macro-F1 (±std)": round(cv_std, 4),
                         "Test Accuracy": round(m.get("test_accuracy", float("nan")), 4),
                         "Test Macro-F1": round(m.get("test_macro_f1", float("nan")), 4),
-                        "Best": "✓" if m.get("is_best") else "",
+                        "Best": "✓" if (m.get("is_best") or name == best_cls) else "",
                     })
             if rows:
                 cls_df = pd.DataFrame(rows).sort_values("Test Macro-F1", ascending=False)
@@ -552,15 +565,25 @@ elif page == "⏱️ Optimal Episode Length":
 
         rows = []
         for genre, info in optimal.items():
-            if not isinstance(info, dict):
+            if not isinstance(info, dict) or "optimal_runtime" not in info:
                 continue
+            tol_range = info.get("tolerance_range")
+            if isinstance(tol_range, (list, tuple)) and len(tol_range) == 2:
+                range_str = f"{tol_range[0]:.0f}–{tol_range[1]:.0f}"
+            elif isinstance(info.get("range_low"), float):
+                range_str = f"{info.get('range_low'):.0f}–{info.get('range_high'):.0f}"
+            else:
+                range_str = "N/A"
+            peak = info.get("max_predicted_rating", info.get("peak_rating", float("nan")))
+            is_flat = info.get("flat_curve", info.get("status") == "flat_curve")
+            n_eps = info.get("n", info.get("n_episodes", "N/A"))
             rows.append({
                 "Genre": genre,
                 "Optimal Runtime (min)": round(info.get("optimal_runtime", float("nan")), 1),
-                "Runtime Range (min)": f"{info.get('range_low', '?'):.0f}–{info.get('range_high', '?'):.0f}" if isinstance(info.get('range_low'), float) else "N/A",
-                "Peak Predicted Rating": round(info.get("peak_rating", float("nan")), 3),
-                "Flat Curve": "Yes" if info.get("flat_curve") else "No",
-                "Sample Size": info.get("n_episodes", "N/A"),
+                "Runtime Range (min)": range_str,
+                "Peak Predicted Rating": round(peak, 3),
+                "Flat Curve": "Yes" if is_flat else "No",
+                "Sample Size": n_eps,
             })
 
         if rows:
@@ -584,25 +607,32 @@ elif page == "🗂️ Clustering":
     vote count, season/episode position, and genre. PCA is used for 2D visualization.
     """)
 
-    show_figure("15_elbow_curve.png", "Elbow curve — selecting number of clusters (K)")
+    show_figure("15_kmeans_elbow.png", "Elbow curve — selecting number of clusters (K)")
     show_figure("16_silhouette_scores.png", "Silhouette scores per K")
     show_figure("17_pca_clusters.png", "PCA projection of episode clusters")
     show_figure("18_cluster_sizes.png", "Number of episodes per cluster")
+    show_figure("19_cluster_heatmap.png", "Cluster feature profile heatmap")
 
-    if df is not None:
-        cluster_col = "cluster" if "cluster" in df.columns else None
-        if cluster_col:
+    cluster_metrics_path = PROJECT_ROOT / "artifacts" / "metrics" / "clustering_metrics.json"
+    if df is not None and "cluster" in df.columns:
+        st.subheader("Cluster Profiles")
+        profile_cols = [c for c in [
+            "cluster", "episode_runtime_minutes", "episode_rating",
+            "vote_count", "season_number", "episode_number"
+        ] if c in df.columns]
+        profile = df[profile_cols].groupby("cluster").mean().round(2)
+        st.dataframe(profile, use_container_width=True)
+    elif cluster_metrics_path.exists():
+        with open(cluster_metrics_path) as f:
+            cm = json.load(f)
+        profiles = cm.get("cluster_profiles", [])
+        if profiles:
             st.subheader("Cluster Profiles")
-            profile_cols = [c for c in [
-                "cluster", "episode_runtime_minutes", "episode_rating",
-                "vote_count", "season_number", "episode_number"
-            ] if c in df.columns]
-            profile = df[profile_cols].groupby("cluster").mean().round(2)
-            st.dataframe(profile, use_container_width=True)
-        else:
-            st.info("Cluster labels not found in dataset. Re-run the clustering step.")
-    else:
+            st.dataframe(pd.DataFrame(profiles).set_index("cluster").round(2), use_container_width=True)
+    elif df is None:
         data_not_ready_message()
+    else:
+        st.info("Cluster labels not found in dataset. Re-run the clustering step.")
 
 # ===========================================================================
 # PAGE 7: Prediction Playground
